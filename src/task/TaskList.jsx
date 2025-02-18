@@ -1,69 +1,72 @@
+/* eslint-disable react/prop-types */
 import { FaStar } from "react-icons/fa";
 
-/* eslint-disable react/prop-types */
-const TaskList = ({ tasks }) => {
+const TaskList = ({ tasks, editTask, deleteTask }) => {
   return (
-    <>
+    <div className="rounded-md border px-8 py-16">
       <div className="overflow-auto">
-        <table className="table-fixed overflow-auto xl:w-full">
+        <table className="table-fixed overflow-auto w-full">
           <thead>
             <tr>
-              <th className="p-4 pb-8 text-sm font-semibold capitalize w-[48px]"></th>
+              <th className="p-4 pb-8 text-sm font-semibold capitalize w-[48px]">
+                Favorite
+              </th>
               <th className="p-4 pb-8 text-sm font-semibold capitalize w-[300px]">
-                {" "}
-                Title{" "}
+                Title
               </th>
               <th className="p-4 pb-8 text-sm font-semibold capitalize w-full">
-                {" "}
-                Description{" "}
+                Description
               </th>
               <th className="p-4 pb-8 text-sm font-semibold capitalize md:w-[350px]">
-                {" "}
-                Tags{" "}
+                Tags
               </th>
               <th className="p-4 pb-8 text-sm font-semibold capitalize md:w-[100px]">
-                {" "}
-                Priority{" "}
+                Priority
               </th>
               <th className="p-4 pb-8 text-sm font-semibold capitalize md:w-[100px]">
-                {" "}
-                Options{" "}
+                Options
               </th>
             </tr>
           </thead>
+
           <tbody>
             {tasks.map((task) => (
-              <tr
-                key={task.id}
-                className="border-b border-[#2E3443] [&>td]:align-baseline [&>td]:px-4 [&>td]:py-2"
-              >
-                <td>
+              <tr key={task.id} className="border-b text-center">
+                <td className="py-3">
                   {task.isFavorite ? (
-                    <FaStar color="yellow" />
+                    <FaStar className="text-yellow-500 text-xl" />
                   ) : (
-                    <FaStar color="gray" />
+                    <FaStar className="text-gray-400 text-xl" />
                   )}
                 </td>
-                <td>{task.title}</td>
-                <td>
-                  <div>{task.description}</div>
-                </td>
-                <td>
-                  <ul className="flex justify-center gap-1.5 flex-wrap">
+                <td className="py-3">{task.title}</td>
+                <td className="py-3">{task.description}</td>
+                <td className="py-3">
+                  <ul className="flex justify-center gap-1 flex-wrap">
                     {task.tags.map((tag) => (
-                      <li key={tag}>
-                        <span className="inline-block h-5 whitespace-nowrap rounded-[45px] bg-[#00D991A1] px-2.5 text-sm capitalize text-[#F4F5F6]">
+                      <li key={tag.id}>
+                        <span className="bg-green-600 px-3 py-1 rounded-full text-sm capitalize text-white">
                           {tag}
                         </span>
                       </li>
                     ))}
                   </ul>
                 </td>
-                <td className="text-center">{task.priority}</td>
-                <td>
+                <td className="py-3 text-center">High</td>
+                <td className="py-3">
                   <div className="flex items-center justify-center space-x-3">
-                    <button className="text-red-500">Delete</button>
-                    <button className="text-blue-500">Edit</button>
+                    <button
+                      onClick={() => deleteTask(task.id)}
+                      className="text-red-600"
+                    >
+                      Delete
+                    </button>
+                    <button
+                      onClick={() => editTask(task)}
+                      className="text-blue-600"
+                    >
+                      Edit
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -71,7 +74,7 @@ const TaskList = ({ tasks }) => {
           </tbody>
         </table>
       </div>
-    </>
+    </div>
   );
 };
 

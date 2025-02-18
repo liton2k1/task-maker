@@ -5,38 +5,87 @@ import TaskList from "./TaskList";
 import AddTaskModal from "./AddTaskModal";
 
 const TaskBoard = () => {
-  const defaultTask = {
-    id: crypto.randomUUID(),
-    title: "Learn React",
-    description: "I want to learn React",
-    tags: ["React", "Javascript", "Python"],
-    priority: "Hight",
-    isFavorite: true,
-  };
-  const [tasks, setTasks] = useState([defaultTask]);
-  const [showAddModal, setShowAddModal] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
-  const handleAddTask = (newTask) => {
-    setTasks([...tasks, newTask]);
-    setShowAddModal(false);
+  const [updateTask, setUpdateTask] = useState(null);
+
+  const [tasks, setTasks] = useState([
+    {
+      id: crypto.randomUUID(),
+      title: "React",
+      description: "I want to learn react",
+      tags: ["JavaScript", "React"],
+      priority: "Hight",
+      isFavorite: true,
+    },
+  ]);
+
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+
+  const handleAddTask = (newTask, isAdd) => {
+    if (isAdd) {
+      setTasks([...tasks, newTask]);
+    } else {
+      setTasks(
+        tasks.map((task) => {
+          if (task.id === newTask.id) {
+            return newTask;
+          }
+          return task;
+        })
+      );
+    }
+    setOpenModal(false);
+  };
+
+  const handleEditTask = (task) => {
+    setUpdateTask(task);
+    setOpenModal(true);
+  };
+
+  const handleDeleteTask = (taskId) => {
+    const filter = tasks.filter((task) => task.id !== taskId);
+    setTasks(filter);
+  };
+
+  const handleDeleteAll = () => {
+    tasks.length = 0;
+    setTasks([...tasks]);
   };
 
   return (
-    <div>
-      <section className="mb-20" id="tasks">
-        {showAddModal && <AddTaskModal onAddTask={handleAddTask} />}
+    <div className="bg-white p-5 shadow-md rounded-md">
+      <section id="tasks">
         <div className="container">
-          {/* <!-- Search Box --> */}
-          <div className="p-2 flex justify-end">
+          <div className="flex justify-end mb-5">
             <SearchTask />
           </div>
-          {/* <!-- Search Box Ends --> */}
-          <div className="rounded-xl border border-[rgba(206,206,206,0.12)] bg-[#1D212B] px-6 py-8 md:px-9 md:py-16">
-            <TaskAction onAddClick={() => setShowAddModal(true)} />
-            <TaskList tasks={tasks} />
+          <div className="border p-5 rounded-md">
+            <TaskAction
+              handleOpenModal={handleOpenModal}
+              onSave={handleAddTask}
+              handleDeleteAll={handleDeleteAll}
+            />
+            <TaskList
+              tasks={tasks}
+              editTask={handleEditTask}
+              deleteTask={handleDeleteTask}
+            />
           </div>
         </div>
       </section>
+      {openModal && (
+        <AddTaskModal
+          onClose={handleCloseModal}
+          onSave={handleAddTask}
+          updateTask={updateTask}
+        />
+      )}
     </div>
   );
 };
